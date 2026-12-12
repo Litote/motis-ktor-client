@@ -422,7 +422,7 @@ public class DefaultMapClient(
             parameters.append("grouped", grouped.toString())
           }
           if (modes != null) {
-            parameters.appendAll("modes", modes.map { it.serialName() })
+            parameters.append("modes", modes.joinToString(",") { it.serialName() })
           }
           if (language != null) {
             parameters.append("language", language.joinToString(","))
