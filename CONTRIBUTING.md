@@ -119,7 +119,8 @@ Releases are managed by [release-please](https://github.com/googleapis/release-p
 
 1. each push on `main` updates the release PR (version in `.release-please-manifest.json`, `CHANGELOG.md`);
 2. merging the release PR creates the tag and a **draft** GitHub release;
-3. the `publish` (Linux) and `publish-macos` (Apple targets) jobs publish to Maven Central;
+3. the `publish` job publishes every target to Maven Central from Linux (the Apple klibs are cross-compiled
+   and packed in the Kotlin Archive with the other non-JVM targets);
 4. the draft release is published, and the KDoc is deployed to [GitHub Pages](https://litote.github.io/motis-ktor-client/).
 
 The version published is the tag version: `VERSION_NAME` in `gradle.properties` stays `main-SNAPSHOT`.
