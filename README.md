@@ -28,6 +28,10 @@ The client is generated from the MOTIS v2.10.2 OpenAPI specification
 
 ## Installation
 
+Requires Kotlin 2.5 or later: the library is compiled with Kotlin 2.5, and its non-JVM artifacts are published in the
+[Kotlin Archive (`.kar`) format](https://kotlinlang.org/docs/whatsnew25.html#new-publication-format-for-kotlin-multiplatform-libraries),
+which earlier versions cannot read.
+
 ```kotlin
 // build.gradle.kts
 kotlin {
@@ -35,7 +39,7 @@ kotlin {
         commonMain.dependencies {
             implementation("org.litote:motis-ktor-client:<version>")
             // the library does not impose an HTTP engine: add one
-            implementation("io.ktor:ktor-client-engine-defaults:3.6.0")
+            implementation("io.ktor:ktor-client-engine-defaults:3.6.2")
         }
     }
 }
