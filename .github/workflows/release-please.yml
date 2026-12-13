@@ -36,7 +36,7 @@ jobs:
           private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
 
   publish:
-    name: Publish ${{ needs.release-please.outputs.tag_name || inputs.tag }} (JVM / JS / Linux)
+    name: Publish ${{ needs.release-please.outputs.tag_name || inputs.tag }}
     runs-on: ubuntu-latest
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch'
@@ -72,60 +72,14 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: ./gradlew sonar --no-configuration-cache
 
-      # Publishes JVM, JS, WASM, Linux and KotlinMultiplatform metadata.
-      # Apple targets are excluded here and handled by the publish-macos job.
+      # Publishes every target. With the Kotlin Archive format (kotlin.publicationFormat in gradle.properties),
+      # there are only two publications: jvm, and kotlinMultiplatform, whose single .kar holds the klibs of all
+      # the other targets. The Apple klibs are cross-compiled on Linux, so no macOS runner is needed.
       - uses: Litote/ci/.github/actions/maven-central-publish@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           gradle-args: >
             publishAndReleaseToMavenCentral
             --max-workers=8
-            -x publishMacosArm64PublicationToMavenCentralRepository
-            -x publishIosArm64PublicationToMavenCentralRepository
-            -x publishIosSimulatorArm64PublicationToMavenCentralRepository
-          maven-central-username: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
-          maven-central-password: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
-          signing-key: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
-          signing-key-id: ${{ secrets.SIGNING_IN_MEMORY_KEY_ID }}
-          signing-key-password: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
-
-  publish-macos:
-    name: Publish ${{ needs.release-please.outputs.tag_name || inputs.tag }} (Apple)
-    runs-on: macos-latest
-    needs: [release-please, publish]
-    if: needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch'
-    permissions:
-      # no release asset upload: read access is enough
-      contents: read
-
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          ref: refs/tags/${{ needs.release-please.outputs.tag_name || inputs.tag }}
-          fetch-depth: 0
-
-      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
-        with:
-          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-
-      - uses: Litote/ci/.github/actions/set-release-version@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
-        with:
-          tag: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
-          jvm-args: -Xmx6g -Dfile.encoding=UTF-8
-
-      # Publishes only Apple targets (macOS, iOS).
-      # JVM / JS / WASM / Linux / KotlinMultiplatform metadata are handled by the publish job.
-      - uses: Litote/ci/.github/actions/maven-central-publish@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
-        with:
-          gradle-args: >
-            publishAndReleaseToMavenCentral
-            --no-configuration-cache
-            --max-workers=4
-            -x publishJvmPublicationToMavenCentralRepository
-            -x publishJsPublicationToMavenCentralRepository
-            -x publishWasmJsPublicationToMavenCentralRepository
-            -x publishLinuxX64PublicationToMavenCentralRepository
-            -x publishKotlinMultiplatformPublicationToMavenCentralRepository
           maven-central-username: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           maven-central-password: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           signing-key: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
@@ -137,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     # Releases are created as drafts (see release-please-config.json) because the repository
     # enforces immutable releases: assets can only be uploaded before the release is published.
-    needs: [release-please, publish, publish-macos]
+    needs: [release-please, publish]
     if: needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch'
     permissions:
       contents: write
