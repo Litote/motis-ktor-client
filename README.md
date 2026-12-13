@@ -28,9 +28,10 @@ The client is generated from the MOTIS v2.10.2 OpenAPI specification
 
 ## Installation
 
-Requires Kotlin 2.5 or later: the library is compiled with Kotlin 2.5, and its non-JVM artifacts are published in the
-[Kotlin Archive (`.kar`) format](https://kotlinlang.org/docs/whatsnew25.html#new-publication-format-for-kotlin-multiplatform-libraries),
-which earlier versions cannot read.
+The non-JVM targets require Kotlin 2.5 or later: their libraries are compiled with Kotlin 2.5 (klib ABI 2.5.0) and
+published in the
+[Kotlin Archive (`.kar`) format](https://kotlinlang.org/docs/whatsnew25.html#new-publication-format-for-kotlin-multiplatform-libraries).
+The JVM target also works with Kotlin 2.4.
 
 ```kotlin
 // build.gradle.kts
