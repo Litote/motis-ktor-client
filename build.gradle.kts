@@ -141,7 +141,7 @@ apiClientGenerator {
     generators {
         create("motis") {
             openApiFile = file("src/commonMain/openapi/motis.yaml")
-            // versioned, to follow the evolutions of the generated client: see generateMotis below
+            // versioned, to follow the evolutions of the generated client
             outputDirectory = generatedClientDir
             basePackage = "org.litote.motis.client"
             // fallback when ClientConfiguration is created directly: prefer motisClientConfiguration(...).
@@ -155,12 +155,6 @@ apiClientGenerator {
                 )
         }
     }
-}
-
-// the generator does not remove the files of the types removed from the specification: start from an empty directory
-tasks.matching { it.name == "generateMotis" }.configureEach {
-    val outputDir = generatedClientDir
-    doFirst { outputDir.deleteRecursively() }
 }
 
 // JVM coverage of the common code (the tests in src/commonTest run on the JVM through jvmTest)

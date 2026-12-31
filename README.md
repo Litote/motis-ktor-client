@@ -40,7 +40,7 @@ kotlin {
         commonMain.dependencies {
             implementation("org.litote:motis-ktor-client:<version>")
             // the library does not impose an HTTP engine: add one
-            implementation("io.ktor:ktor-client-engine-defaults:3.6.2")
+            implementation("io.ktor:ktor-client-engine-defaults:3.6.3")
         }
     }
 }
