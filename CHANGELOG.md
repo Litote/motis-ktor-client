@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Litote/motis-ktor-client/compare/v0.3.0...v0.4.0) (2026-12-31)
+
+
+### Features
+
+* upgrade the generator to 0.12.0 ([#56](https://github.com/Litote/motis-ktor-client/issues/56)) ([127186b](https://github.com/Litote/motis-ktor-client/commit/127186bc7a94ec518caa8d2d38a9594db6f5b84b))
+
 ## [0.3.0](https://github.com/Litote/motis-ktor-client/compare/v0.2.0...v0.3.0) (2026-12-13)
 
 
